@@ -29,7 +29,8 @@ describe('build artifacts (post-build)', () => {
     expect(indexDts).toContain('export type');
     expect(clientDts).toContain('export declare class VerbaCore');
 
-    const built = await import('../dist/index.js');
+    const distIndexUrl = new URL('../dist/index.js', import.meta.url).href;
+    const built = (await import(/* @vite-ignore */ distIndexUrl)) as Record<string, unknown>;
     expect(typeof built.VerbaCore).toBe('function');
     expect(built.DEFAULT_BASE_URL).toBe('https://verbacore.onrender.com');
   });

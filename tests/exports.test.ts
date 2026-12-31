@@ -14,7 +14,8 @@ describe('package entrypoint', () => {
   });
 
   it('imports the built package via its ESM self-reference', async () => {
-    const mod = await import('@verbacore/sdk');
+    const specifier = '@verbacore/sdk';
+    const mod = (await import(/* @vite-ignore */ specifier)) as Record<string, unknown>;
     expect(typeof mod.VerbaCore).toBe('function');
     expect(mod.DEFAULT_BASE_URL).toBe('https://verbacore.onrender.com');
   });
