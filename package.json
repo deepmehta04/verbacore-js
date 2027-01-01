@@ -52,6 +52,9 @@
   "bugs": {
     "url": "https://github.com/deepmehta04/verbacore-js/issues"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {},
   "devDependencies": {
     "@eslint/js": "^9.25.1",

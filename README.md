@@ -4,8 +4,8 @@ Official TypeScript/JavaScript SDK for the [VerbaCore](https://verbacore.onrende
 
 ## Requirements
 
-- Node.js >= 20
-- A VerbaCore API key
+- Node.js >= 20 (CI-validated on Node 20.x and 22.x)
+- A VerbaCore API key kept on a trusted server (never in browser/mobile/untrusted client code)
 
 ## Installation
 
@@ -133,6 +133,11 @@ The SDK throws typed `VerbaCoreError` subclasses where applicable:
 ## Server-side credential security warning
 
 **Keep your VerbaCore API key on a trusted server.** Do not embed API keys in browser, mobile, or other untrusted client-side code. This SDK does not provide browser credential storage.
+
+## Release verification status
+
+- CI validates typecheck, lint, format, build, tests, package contents, consumer tarball install smoke, and production dependency audit on Node 20.x and 22.x.
+- Authenticated production smoke (`scripts/production-smoke.mjs`) is available but **has not yet been completed** against a live VerbaCore deployment with real credentials. Do not claim production compatibility until that smoke passes.
 
 ## Not implemented / out of scope
 

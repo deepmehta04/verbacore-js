@@ -26,15 +26,26 @@ function runCapture(cmd, args, cwd) {
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const keepTemp = process.env.KEEP_CONSUMER_SMOKE_TMP === '1';
+const tarballArg = process.argv[2];
+let tarballPath;
+let createdTarball = false;
 
-run('npm', ['run', 'build'], repoRoot);
-run('npm', ['pack', '--silent'], repoRoot);
+if (tarballArg) {
+  tarballPath = resolve(process.cwd(), tarballArg);
+  if (!existsSync(tarballPath)) {
+    throw new Error(`Tarball not found: ${tarballPath}`);
+  }
+} else {
+  run('npm', ['run', 'build'], repoRoot);
+  run('npm', ['pack', '--silent'], repoRoot);
 
-const pkg = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8'));
-const tarballName = `${pkg.name.replace('@', '').replace('/', '-')}-${pkg.version}.tgz`;
-const tarballPath = join(repoRoot, tarballName);
-if (!existsSync(tarballPath)) {
-  throw new Error(`Expected tarball not found: ${tarballPath}`);
+  const pkg = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8'));
+  const tarballName = `${pkg.name.replace('@', '').replace('/', '-')}-${pkg.version}.tgz`;
+  tarballPath = join(repoRoot, tarballName);
+  createdTarball = true;
+  if (!existsSync(tarballPath)) {
+    throw new Error(`Expected tarball not found: ${tarballPath}`);
+  }
 }
 
 const tempRoot = mkdtempSync(join(tmpdir(), 'verbacore-consumer-'));
@@ -162,9 +173,11 @@ console.log('consumer-smoke-ok');
   run('node', ['run.mjs'], consumerDir);
 
   const version = runCapture('node', ['-v'], consumerDir);
-  console.log(`consumer-smoke-passed node=${version}`);
+  console.log(`consumer-smoke-passed node=${version} tarball=${tarballPath}`);
 } finally {
-  rmSync(tarballPath, { force: true });
+  if (createdTarball) {
+    rmSync(tarballPath, { force: true });
+  }
   if (!keepTemp) {
     rmSync(tempRoot, { recursive: true, force: true });
   } else {

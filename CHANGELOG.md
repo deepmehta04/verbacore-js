@@ -1,9 +1,17 @@
 # Changelog
 
-## 0.1.0 - Unreleased
+## Unreleased
 
-- Initial SDK scaffold (configuration, public contract types, typed error foundations).
-- Core JSON HTTP transport using native `fetch` with zero runtime dependencies.
-- Bearer authentication, configurable base URL, injected `fetch`, timeouts, cancellation, response metadata parsing, and frozen error-code/status mapping.
-- Implemented public resource methods: `summarize()`, `translate()`, and `qa()` using the frozen VerbaCore contract.
-- Not implemented yet: CLI, MCP, admin APIs, retries/idempotency, streaming.
+- No changes yet.
+
+## 0.1.0 - TBD (release date set when release is approved)
+
+- Initial public SDK package scaffold for `@verbacore/sdk` (ESM, TypeScript declarations, zero runtime dependencies).
+- `VerbaCore` client with configuration validation only (`apiKey`, optional `baseUrl`, `timeoutMs`, injected `fetch`); no network requests in constructor.
+- Native `fetch` JSON transport for frozen VerbaCore API endpoints: `POST /api/v1/summarize`, `POST /api/v1/translate`, `POST /api/v1/qa`.
+- Public methods: `summarize()`, `translate()`, and `qa()` with frozen request/response TypeScript contracts.
+- Request behavior: Bearer API key auth, JSON headers, per-request timeout override, caller `AbortSignal` cancellation, no automatic retries/idempotency keys.
+- Typed errors: `VerbaCoreError`, `VerbaCoreAuthenticationError`, `VerbaCoreValidationError`, `VerbaCoreRateLimitError`, `VerbaCoreTimeoutError`, `VerbaCoreServiceUnavailableError`.
+- Error metadata preserved where available: `statusCode`, `code`, `message`, `details`, `requestId`, `rateLimit`, `retryAfter`.
+- Not included: CLI, MCP server, admin APIs, automatic retries/idempotency, streaming, browser credential storage helpers.
+- Verification status: local/CI SDK checks and consumer tarball smoke passed; authenticated production smoke against a live VerbaCore deployment is not yet completed.
