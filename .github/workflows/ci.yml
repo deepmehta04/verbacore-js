@@ -43,5 +43,8 @@ jobs:
       - name: Package contents check
         run: npm pack --dry-run
 
+      - name: Consumer smoke test (pack + install tarball)
+        run: node scripts/consumer-smoke.mjs
+
       - name: Production dependency audit
         run: npm audit --omit=dev
